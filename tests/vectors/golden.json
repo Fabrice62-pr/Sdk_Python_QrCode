@@ -1,0 +1,318 @@
+{
+  "source" : "uemoa-qrcode-module 1.0.0 (core Java de reference)",
+  "generatedAt" : "2026-07-28T14:02:41.200790Z",
+  "crcCharset" : "ISO-8859-1",
+  "config" : {
+    "payloadFormatIndicator" : "01",
+    "merchantCategoryCode" : "0000",
+    "currencyCode" : "952",
+    "bceaoPrefix" : "int.bceao.pi"
+  },
+  "vectors" : [ {
+    "name" : "static-minimal",
+    "description" : "Marchand statique sans montant : le socle EMVCo minimal.",
+    "type" : "STATIC",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "test-123",
+        "name" : "TEST SHOP",
+        "city" : "Abidjan",
+        "countryCode" : "CI",
+        "categoryCode" : null
+      },
+      "amount" : null,
+      "transactionId" : null,
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021136280012int.bceao.pi0108test-1235204000053039525802CI5909TEST SHOP6007Abidjan63049EF3",
+    "length" : 97,
+    "crc" : "9EF3"
+  }, {
+    "name" : "static-with-amount",
+    "description" : "Montant entier : cas nominal du XOF (aucune sous-unite).",
+    "type" : "STATIC",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "test-456",
+        "name" : "RESTO TEST",
+        "city" : "Yamoussoukro",
+        "countryCode" : "CI",
+        "categoryCode" : null
+      },
+      "amount" : "5000",
+      "transactionId" : null,
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021136280012int.bceao.pi0108test-456520400005303952540450005802CI5910RESTO TEST6012Yamoussoukro6304B844",
+    "length" : 111,
+    "crc" : "B844"
+  }, {
+    "name" : "static-with-transaction-id",
+    "description" : "Tag 62 avec un seul sous-champ (01).",
+    "type" : "STATIC",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "boutique-01",
+        "name" : "BOUTIQUE CENTRALE",
+        "city" : "Bobo",
+        "countryCode" : "BF",
+        "categoryCode" : null
+      },
+      "amount" : "12500",
+      "transactionId" : "TX-2026-0001",
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021136310012int.bceao.pi0111boutique-015204000053039525405125005802BF5917BOUTIQUE CENTRALE6004Bobo62160112TX-2026-00016304ED2E",
+    "length" : 134,
+    "crc" : "ED2E"
+  }, {
+    "name" : "static-full-additional-data",
+    "description" : "Tag 62 sature : sous-champs 01/02/03/11 simultanes.",
+    "type" : "STATIC",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "sn-marchand-9",
+        "name" : "PHARMACIE PLATEAU",
+        "city" : "Dakar",
+        "countryCode" : "SN",
+        "categoryCode" : null
+      },
+      "amount" : "3500",
+      "transactionId" : "TX-000123",
+      "billReference" : "FACT-2026-777",
+      "subscriptionId" : "SUB-42",
+      "merchantChannel" : 131,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021136330012int.bceao.pi0113sn-marchand-9520400005303952540435005802SN5917PHARMACIE PLATEAU6005Dakar62470109TX-0001230213FACT-2026-7770306SUB-4211031316304CA54",
+    "length" : 167,
+    "crc" : "CA54"
+  }, {
+    "name" : "static-accented-name",
+    "description" : "Nom Latin-1 : verifie l'encodage ISO-8859-1 du CRC (1 caractere = 1 octet, la longueur TLV reste juste).",
+    "type" : "STATIC",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "ci-cafe-7",
+        "name" : "CAFÉ DE LA PAIX",
+        "city" : "Abidjan",
+        "countryCode" : "CI",
+        "categoryCode" : null
+      },
+      "amount" : "2000",
+      "transactionId" : null,
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021136290012int.bceao.pi0109ci-cafe-7520400005303952540420005802CI5915CAFÉ DE LA PAIX6007Abidjan6304259D",
+    "length" : 112,
+    "crc" : "259D"
+  }, {
+    "name" : "dynamic-with-alias",
+    "description" : "Dynamique adosse a un alias : canal 500 injecte par defaut.",
+    "type" : "DYNAMIC",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "dyn-alias-1",
+        "name" : "SUPERMARCHE NORD",
+        "city" : "Lome",
+        "countryCode" : "TG",
+        "categoryCode" : null
+      },
+      "amount" : "47500",
+      "transactionId" : "TX-DYN-9981",
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021236310012int.bceao.pi0111dyn-alias-15204000053039525405475005802TG5916SUPERMARCHE NORD6004Lome62220111TX-DYN-9981110350063046293",
+    "length" : 139,
+    "crc" : "6293"
+  }, {
+    "name" : "dynamic-with-url",
+    "description" : "URL dynamique prefixee 'pi.' : sous-champ 02 du tag 36, round-trip parser complet.",
+    "type" : "DYNAMIC",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : null,
+      "amount" : "15000",
+      "transactionId" : null,
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : 521,
+      "dynamicUrl" : "pi.psp-ci.com/t/9f3a2b",
+      "additionalData" : { }
+    },
+    "qr" : "00020101021236420012int.bceao.pi0222pi.psp-ci.com/t/9f3a2b5204000053039525405150006207110352163043FA1",
+    "length" : 101,
+    "crc" : "3FA1"
+  }, {
+    "name" : "dynamic-url-without-pi-prefix",
+    "description" : "URL sans prefixe 'pi.' : la generation reussit mais le parser Java ne repeuple PAS dynamicUrl. Asymetrie a reproduire.",
+    "type" : "DYNAMIC",
+    "specCompliant" : true,
+    "note" : "Round-trip asymetrique : dynamicUrl perdu au parsing.",
+    "input" : {
+      "merchantInfo" : null,
+      "amount" : "8000",
+      "transactionId" : null,
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : "https://psp-ci.com/t/9f3a2b",
+      "additionalData" : { }
+    },
+    "qr" : "00020101021236470012int.bceao.pi0227https://psp-ci.com/t/9f3a2b52040000530395254048000620711035006304DA26",
+    "length" : 105,
+    "crc" : "DA26"
+  }, {
+    "name" : "p2p-named",
+    "description" : "Transfert P2P nominatif : canal 731 force.",
+    "type" : "P2P",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "p2p-aicha",
+        "name" : "AICHA DIALLO",
+        "city" : "Bamako",
+        "countryCode" : "ML",
+        "categoryCode" : null
+      },
+      "amount" : null,
+      "transactionId" : null,
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021136290012int.bceao.pi0109p2p-aicha5204000053039525802ML5912AICHA DIALLO6006Bamako620711037316304CD80",
+    "length" : 111,
+    "crc" : "CD80"
+  }, {
+    "name" : "p2p-masked-name",
+    "description" : "Nom absent : masque en 'XXX' par le generateur P2P.",
+    "type" : "P2P",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "p2p-anon",
+        "name" : "",
+        "city" : "Cotonou",
+        "countryCode" : "BJ",
+        "categoryCode" : null
+      },
+      "amount" : "25000",
+      "transactionId" : "REF-CADEAU",
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021136280012int.bceao.pi0108p2p-anon5204000053039525405250005802BJ5903XXX6007Cotonou62210110REF-CADEAU11037316304187D",
+    "length" : 125,
+    "crc" : "187D"
+  }, {
+    "name" : "static-custom-additional-keys",
+    "description" : "Cles additionnelles non standard melangees a une cle standard : verifie l'ordre canonique croissant du tag 62.",
+    "type" : "STATIC",
+    "specCompliant" : true,
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "custom-1",
+        "name" : "QUINCAILLERIE SUD",
+        "city" : "Niamey",
+        "countryCode" : "NE",
+        "categoryCode" : null
+      },
+      "amount" : "9000",
+      "transactionId" : "TX-CUSTOM",
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : 120,
+      "dynamicUrl" : null,
+      "additionalData" : {
+        "07" : "VALEUR-07",
+        "05" : "VALEUR-05"
+      }
+    },
+    "qr" : "00020101021136280012int.bceao.pi0108custom-1520400005303952540490005802NE5917QUINCAILLERIE SUD6006Niamey62460109TX-CUSTOM0509VALEUR-050709VALEUR-07110312063042372",
+    "length" : 162,
+    "crc" : "2372"
+  }, {
+    "name" : "static-decimal-amount",
+    "description" : "Montant a decimales : accepte par Java, refuse par les portages (le XOF n'a pas de sous-unite).",
+    "type" : "STATIC",
+    "specCompliant" : false,
+    "note" : "Les portages doivent lever QRValidationError au lieu de produire cette chaine.",
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "dec-1",
+        "name" : "STATION SERVICE",
+        "city" : "Ouaga",
+        "countryCode" : "BF",
+        "categoryCode" : null
+      },
+      "amount" : "5000.50",
+      "transactionId" : null,
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021136250012int.bceao.pi0105dec-152040000530395254075000.505802BF5915STATION SERVICE6005Ouaga63041129",
+    "length" : 109,
+    "crc" : "1129"
+  }, {
+    "name" : "static-non-latin1-name",
+    "description" : "Caractere hors Latin-1 : Java le remplace silencieusement par '?' dans le calcul du CRC, mais la charge utile conserve le caractere d'origine.",
+    "type" : "STATIC",
+    "specCompliant" : false,
+    "note" : "CRC calcule sur une chaine differente de la charge utile. Les portages doivent lever QRValidationError.",
+    "input" : {
+      "merchantInfo" : {
+        "alias" : "nonlatin-1",
+        "name" : "БОУТИК",
+        "city" : "Abidjan",
+        "countryCode" : "CI",
+        "categoryCode" : null
+      },
+      "amount" : "1000",
+      "transactionId" : null,
+      "billReference" : null,
+      "subscriptionId" : null,
+      "merchantChannel" : null,
+      "dynamicUrl" : null,
+      "additionalData" : { }
+    },
+    "qr" : "00020101021136300012int.bceao.pi0110nonlatin-1520400005303952540410005802CI5906БОУТИК6007Abidjan6304968C",
+    "length" : 104,
+    "crc" : "968C"
+  } ]
+}

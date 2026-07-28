@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uemoa-qrcode-sdk"
+version = "0.1.0"
+description = "SDK Python pour les QR codes de paiement instantane UEMOA (EMVCo / BCEAO)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["uemoa", "bceao", "qrcode", "emvco", "paiement", "xof"]
+authors = [
+    { name = "fabrice", email = "fabricetolo57@gmail.com" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+# Le coeur (TLV, CRC, generateurs, parser) n'a aucune dependance : il doit
+# rester installable dans n'importe quel environnement contraint.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Fabrice62-pr/Sdk_Python_QrCode"
+Repository = "https://github.com/Fabrice62-pr/Sdk_Python_QrCode"
+Issues = "https://github.com/Fabrice62-pr/Sdk_Python_QrCode/issues"
+
+[project.optional-dependencies]
+image = ["qrcode>=7.4", "pillow>=10.0"]
+dev = ["pytest>=8.0", "mypy>=1.10", "ruff>=0.5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uemoa_qrcode"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint.isort]
+known-first-party = ["uemoa_qrcode", "corpus"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
+
+# 'qrcode' ne publie pas de stubs. C'est une dependance optionnelle, isolee
+# derriere _import_backends() : le reste du SDK reste verifie strictement.
+[[tool.mypy.overrides]]
+module = ["qrcode.*"]
+ignore_missing_imports = true
